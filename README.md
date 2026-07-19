@@ -14,16 +14,22 @@ Predicting presence of heart disease using the UCI Heart Disease dataset (multi-
 - Strongest correlations with target: `ca` (0.52), `oldpeak` (0.44), `thalch` (-0.37)
 - `id` column dropped (non-predictive identifier)
 
+## Preprocessing
+- Binarized target (0-4 severity → 0/1 disease presence)
+- Handled missing values: median imputation for numeric columns, mode for binary, explicit "missing" category for high-missing columns (`ca`, `thal`)
+- One-hot encoded categorical features, StandardScaler applied to numeric features (fit on train only, to avoid data leakage)
+
+## Model Comparison
+Trained and compared 5 baseline classifiers using 5-fold stratified cross-validation, evaluated on accuracy, precision, recall, F1, and ROC-AUC — not accuracy alone, given the medical context.
+
+While all models achieved comparable accuracy (~82%), Logistic Regression showed the strongest overall discriminative ability (ROC-AUC 0.897), while Random Forest and KNN prioritized recall — catching more true positive cases at a small precision trade-off. Given the medical context, models with higher recall may be preferred to minimize missed diagnoses.
+
 ## Project Structure
 
 heart-disease-prediction/
 ├── data/           # raw dataset
 ├── notebooks/      # EDA and experimentation
 └── README.md
-
-
- ## Preprocessing\n- Binarized target (0-4 severity → 0/1 disease presence)\n- Handled missing values: median imputation for numeric columns, mode for binary, explicit 'missing' category for high-missing columns (ca, thal)\n- One-hot encoded categorical features, StandardScaler applied to numeric features (fit on train only, to avoid data leakage)\n\n## Model Comparison\nTrained and compared 5 baseline classifiers using 5-fold stratified cross-validation, evaluated on accuracy, precision, recall, F1, and ROC-AUC — not accuracy alone, given the medical context.\n\nWhile all models achieved comparable accuracy (~82%), Logistic Regression showed the strongest overall discriminative ability (ROC-AUC 0.897), while Random Forest and KNN prioritized recall — catching more true positive cases at a small precision trade-off. Given the medical context, models with higher recall may be preferred to minimize missed diagnoses.
-
 
 ## Status
 🚧 Baseline models trained and compared, XGBoost tuning in progress.
