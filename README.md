@@ -24,15 +24,6 @@ Trained and compared 5 baseline classifiers using 5-fold stratified cross-valida
 
 While all models achieved comparable accuracy (~82%), Logistic Regression showed the strongest overall discriminative ability (ROC-AUC 0.897), while Random Forest and KNN prioritized recall — catching more true positive cases at a small precision trade-off. Given the medical context, models with higher recall may be preferred to minimize missed diagnoses.
 
-## Project Structure
-
-heart-disease-prediction/
-├── data/           # raw dataset
-├── notebooks/      # EDA and experimentation
-└── README.md
-
-## Status
-🚧 Baseline models trained and compared, XGBoost tuning in progress.
 ## Final Model & Test Results
 Selected Logistic Regression as the final model (best ROC-AUC in cross-validation) and evaluated on a held-out test set (20%, never seen during training or tuning):
 
@@ -42,3 +33,20 @@ Selected Logistic Regression as the final model (best ROC-AUC in cross-validatio
 - **Test ROC-AUC:** 0.922
 
 Also tuned XGBoost via GridSearchCV (best CV ROC-AUC: 0.883), but it underperformed Logistic Regression — likely due to the relatively small dataset size (920 rows), where simpler linear models generalize better than gradient boosting.
+
+## Model Interpretability (SHAP)
+Used SHAP (SHapley Additive exPlanations) to interpret individual predictions and understand global feature importance — critical for trust in a healthcare context, where a "black box" prediction isn't acceptable on its own.
+
+Key findings:
+- Older age consistently pushes predictions toward disease presence
+- Lower maximum heart rate (`thalch`) is associated with higher disease risk, consistent with EDA correlation findings
+- Feature importance rankings align with the correlation analysis from EDA, providing confidence that the model is learning genuine medical relationships rather than spurious patterns
+
+## Project Structure
+heart-disease-prediction/
+├── data/ # raw dataset
+├── notebooks/ # EDA and experimentation
+└── README.md
+
+## Status
+🚧 Model trained, tuned, and interpreted with SHAP. Deployment (Streamlit app) in progress.
