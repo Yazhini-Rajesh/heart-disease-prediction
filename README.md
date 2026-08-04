@@ -33,3 +33,12 @@ heart-disease-prediction/
 
 ## Status
 🚧 Baseline models trained and compared, XGBoost tuning in progress.
+## Final Model & Test Results
+Selected Logistic Regression as the final model (best ROC-AUC in cross-validation) and evaluated on a held-out test set (20%, never seen during training or tuning):
+
+- **Test Accuracy:** 84%
+- **Recall (disease class):** 90% — only 10 out of 102 actual disease cases missed
+- **Precision (disease class):** 82%
+- **Test ROC-AUC:** 0.922
+
+Also tuned XGBoost via GridSearchCV (best CV ROC-AUC: 0.883), but it underperformed Logistic Regression — likely due to the relatively small dataset size (920 rows), where simpler linear models generalize better than gradient boosting.
